@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAI A4 | Student Information System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">PAI</div>
+            <div>
+                <h2>PAI A4</h2>
+                <p>Information System</p>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+
+        <nav class="sidebar-menu">
+            <a href="#dashboard" class="menu-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#dataMahasiswa" class="menu-item">
+                <span>▤</span> Data Mahasiswa
+            </a>
+
+            <a href="#formMahasiswa" class="menu-item admin-menu">
+                <span>＋</span> Tambah Mahasiswa
+            </a>
+
+            <a href="#panelImportExcel" class="menu-item admin-menu">
+                <span>⇧</span> Import Excel
+            </a>
+
+            <a href="#panelAkunMahasiswa" class="menu-item admin-menu">
+                <span>♙</span> Buat Akun Mahasiswa
+            </a>
+
+            <a href="#statistik" class="menu-item">
+                <span>▥</span> Statistik
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-info">
+                <span class="online-dot"></span>
+                Sistem Online
+            </div>
+            <p>PAI A4 © 2026</p>
+        </div>
+
+    </aside>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <h2>Student Information System</h2>
+                <p>Sistem Informasi Data Mahasiswa PAI A4</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="system-status">
+                    <span class="online-dot"></span>
+                    Online
+                </span>
+
+                <span id="statusAkun" class="account-status">
+                    Pengunjung
+                </span>
+
+                <button
+                    type="button"
+                    id="tombolLogout"
+                    class="logout-button"
+                    style="display: none;"
+                >
+                    Keluar
+                </button>
+
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-content">
+
+            <!-- WELCOME -->
+            <div class="welcome-section">
+                <div>
+                    <span class="eyebrow">
+                        UNIVERSITAS ISLAM NEGERI KIAI HAJI ACHMAD SIDDIQ JEMBER
+                    </span>
+                    <h1>Dashboard PAI A4</h1>
+                    <p>Selamat datang di pusat informasi kelas.</p>
+                </div>
+
+                <div class="welcome-icon">PAI</div>
+            </div>
+
+
+            <!-- STATISTIK UTAMA -->
+            <section id="statistik" class="statistics-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <div>
+                        <p>Total Mahasiswa</p>
+                        <h2 id="jumlahMahasiswa">0</h2>
+                        <span>Data terdaftar</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">▤</div>
+                    <div>
+                        <p>Program Studi</p>
+                        <h2>PAI</h2>
+                        <span>Pendidikan Agama Islam</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon gold">▦</div>
+                    <div>
+                        <p>Kelas</p>
+                        <h2>A4</h2>
+                        <span>Angkatan 2025</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">◉</div>
+                    <div>
+                        <p>Status Sistem</p>
+                        <h2>Aktif</h2>
+                        <span>Database terhubung</span>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD STATISTICS LANJUTAN -->
+            <section class="content-panel panel-statistik-lanjutan">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">DATA ANALYTICS</span>
+                        <h2>Dashboard Statistics</h2>
+                        <p>Ringkasan kondisi data mahasiswa PAI A4.</p>
+                    </div>
+                </div>
+
+                <div class="statistik-detail-grid">
+
+                    <div class="statistik-detail-card">
+                        <span>Total Mahasiswa</span>
+                        <h2 id="statTotalMahasiswa">0</h2>
+                        <p>Seluruh data mahasiswa</p>
+                    </div>
+
+                    <div class="statistik-detail-card">
+                        <span>Mahasiswa Aktif</span>
+                        <h2 id="statMahasiswaAktif">0</h2>
+                        <p>Status aktif</p>
+                    </div>
+
+                    <div class="statistik-detail-card">
+                        <span>Mahasiswa Tidak Aktif</span>
+                        <h2 id="statMahasiswaTidakAktif">0</h2>
+                        <p>Status tidak aktif</p>
+                    </div>
+
+                    <div class="statistik-detail-card">
+                        <span>Persentase Aktif</span>
+                        <h2 id="statPersentaseAktif">0%</h2>
+                        <p>Persentase mahasiswa aktif</p>
+                    </div>
+
+                </div>
+
+                <div class="grafik-statistik">
+
+                    <h3>Grafik Status Mahasiswa</h3>
+
+                    <div class="grafik-item">
+                        <div class="grafik-label">
+                            <span>Mahasiswa Aktif</span>
+                            <strong id="grafikAngkaAktif">0 mahasiswa</strong>
+                        </div>
+
+                        <div class="grafik-track">
+                            <div
+                                id="grafikBatangAktif"
+                                class="grafik-bar aktif"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div class="grafik-item">
+                        <div class="grafik-label">
+                            <span>Mahasiswa Tidak Aktif</span>
+                            <strong id="grafikAngkaTidakAktif">0 mahasiswa</strong>
+                        </div>
+
+                        <div class="grafik-track">
+                            <div
+                                id="grafikBatangTidakAktif"
+                                class="grafik-bar tidak-aktif"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <p id="statWaktuPembaruan" class="statistik-waktu">
+                        Menunggu data...
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFIL MAHASISWA -->
+            <section
+                class="content-panel"
+                id="panelProfilMahasiswa"
+                style="display: none;"
+            >
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">STUDENT PROFILE</span>
+                        <h2>Profil Saya</h2>
+                        <p>Informasi pribadi dan foto profil mahasiswa.</p>
+                    </div>
+                </div>
+
+                <div class="profil-mahasiswa-layout">
+
+                    <div class="profil-foto-container">
+                        <img
+                            id="fotoProfilMahasiswa"
+                            src="https://placehold.co/300x300?text=Foto+Profil"
+                            alt="Foto Profil Mahasiswa"
+                        >
+                    </div>
+
+                    <div class="profil-mahasiswa-info">
+
+                        <h2 id="namaProfilMahasiswa">Nama Mahasiswa</h2>
+
+                        <p id="nimProfilMahasiswa">NIM: -</p>
+
+                        <p id="kelasProfilMahasiswa">Kelas: -</p>
+
+                        <div class="edit-profil-actions">
+                            <button
+                                type="button"
+                                class="primary-button"
+                                id="tombolEditProfil"
+                            >
+                                ✎ Edit Profil
+                            </button>
+                        </div>
+
+                        <form
+                            id="formEditProfil"
+                            class="form-edit-profil"
+                            style="display: none;"
+                        >
+
+                            <div class="form-group">
+                                <label for="inputNamaProfil">Nama Lengkap</label>
+                                <input
+                                    type="text"
+                                    id="inputNamaProfil"
+                                    placeholder="Masukkan nama lengkap"
+                                    minlength="3"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="inputNimProfil">Nomor Induk Mahasiswa</label>
+                                <input
+                                    type="text"
+                                    id="inputNimProfil"
+                                    readonly
+                                    disabled
+                                >
+                                <small>NIM tidak dapat diubah oleh mahasiswa.</small>
+                            </div>
+
+                            <div class="edit-profil-buttons">
+                                <button
+                                    type="submit"
+                                    class="primary-button"
+                                    id="tombolSimpanProfil"
+                                >
+                                    Simpan Perubahan
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="refresh-button"
+                                    id="tombolBatalEditProfil"
+                                >
+                                    Batal
+                                </button>
+                            </div>
+
+                            <p id="pesanEditProfil"></p>
+
+                        </form>
+
+                        <hr class="profil-divider">
+
+                        <div class="ganti-password-section">
+                            <h3>Keamanan Akun</h3>
+                            <p>Ubah password akun untuk menjaga keamanan profil.</p>
+
+                            <div class="ganti-password-actions">
+                                <button
+                                    type="button"
+                                    class="primary-button"
+                                    id="tombolGantiPassword"
+                                >
+                                    🔒 Ganti Password
+                                </button>
+                            </div>
+
+                            <form
+                                id="formGantiPassword"
+                                class="form-ganti-password"
+                                style="display: none;"
+                            >
+
+                                <div class="form-group">
+                                    <label for="inputPasswordBaru">Password Baru</label>
+                                    <input
+                                        type="password"
+                                        id="inputPasswordBaru"
+                                        minlength="8"
+                                        maxlength="72"
+                                        placeholder="Minimal 8 karakter"
+                                        autocomplete="new-password"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="inputKonfirmasiPassword">Konfirmasi Password Baru</label>
+                                    <input
+                                        type="password"
+                                        id="inputKonfirmasiPassword"
+                                        minlength="8"
+                                        maxlength="72"
+                                        placeholder="Masukkan ulang password baru"
+                                        autocomplete="new-password"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="edit-profil-buttons">
+                                    <button
+                                        type="submit"
+                                        class="primary-button"
+                                        id="tombolSimpanPassword"
+                                    >
+                                        Simpan Password
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="refresh-button"
+                                        id="tombolBatalPassword"
+                                    >
+                                        Batal
+                                    </button>
+                                </div>
+
+                                <p id="pesanGantiPassword"></p>
+
+                            </form>
+                        </div>
+
+                        <hr class="profil-divider">
+
+                        <div class="form-group">
+                            <label for="inputFotoProfil">Ganti Foto Profil</label>
+                            <input
+                                type="file"
+                                id="inputFotoProfil"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
+                            <small>Format JPG, PNG, atau WEBP. Maksimal 3 MB.</small>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="tombolUploadFoto"
+                        >
+                            Unggah / Ganti Foto
+                        </button>
+
+                        <p id="pesanFotoProfil"></p>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- DATA MAHASISWA -->
+            <section id="dataMahasiswa" class="content-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">DATABASE MANAGEMENT</span>
+                        <h2>Data Mahasiswa</h2>
+                        <p>Informasi mahasiswa yang tersimpan dalam database.</p>
+                    </div>
+
+                    <div class="database-badge">
+                        <span class="online-dot"></span>
+                        Database Aktif
+                    </div>
+                </div>
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="pencarian"
+                            placeholder="Cari nama atau NIM mahasiswa..."
+                        >
+                    </div>
+
+                    <div class="toolbar-actions">
+
+                        <button
+                            type="button"
+                            class="refresh-button"
+                            onclick="ambilMahasiswa()"
+                        >
+                            ↻ Refresh
+                        </button>
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="tombolExportExcel"
+                        >
+                            ↓ Export Excel
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="daftarMahasiswa" class="daftar-mahasiswa">
+                    Sedang memuat data mahasiswa...
+                </div>
+
+            </section>
+
+
+            <!-- PANEL IMPORT EXCEL -->
+            <section
+                id="panelImportExcel"
+                class="content-panel admin-panel"
+            >
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">BULK DATA MANAGEMENT</span>
+                        <h2>Import Data Mahasiswa</h2>
+                        <p>Masukkan banyak data mahasiswa sekaligus melalui file Excel.</p>
+                    </div>
+                </div>
+
+                <div class="import-excel-information">
+                    <h3>Petunjuk Import</h3>
+                    <p>Siapkan file Excel dengan kolom berikut:</p>
+
+                    <ul>
+                        <li>Nama</li>
+                        <li>NIM</li>
+                        <li>Kelas</li>
+                        <li>Status</li>
+                    </ul>
+
+                    <p>
+                        Baris pertama digunakan sebagai judul kolom.
+                        Pastikan NIM setiap mahasiswa berbeda.
+                    </p>
+                </div>
+
+                <div class="form-group import-file-group">
+                    <label for="inputFileExcel">Pilih File Excel atau CSV</label>
+
+                    <input
+                        type="file"
+                        id="inputFileExcel"
+                        accept=".xlsx,.xls,.csv"
+                    >
+
+                    <small>Format yang didukung: XLSX, XLS, dan CSV.</small>
+                </div>
+
+                <div
+                    id="panelPreviewExcel"
+                    class="preview-excel-panel"
+                    style="display: none;"
+                >
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Pratinjau Data</h3>
+                            <p id="informasiPreviewExcel">
+                                Periksa data sebelum diimpor.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="preview-excel-table">
+                        <table id="tabelPreviewExcel">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>NIM</th>
+                                    <th>Kelas</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="isiPreviewExcel"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="edit-profil-buttons">
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="tombolImportExcel"
+                            disabled
+                        >
+                            Import ke Database
+                        </button>
+
+                        <button
+                            type="button"
+                            class="refresh-button"
+                            id="tombolBatalImportExcel"
+                        >
+                            Batal
+                        </button>
+                    </div>
+                </div>
+
+                <p id="pesanImportExcel"></p>
+
+            </section>
+
+
+            <!-- FORM EDIT DATA MAHASISWA OLEH ADMIN -->
+            <section
+                id="panelEditMahasiswa"
+                class="content-panel panel-edit-mahasiswa"
+                style="display: none;"
+            >
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">DATA MANAGEMENT</span>
+                        <h2>Edit Data Mahasiswa</h2>
+                        <p>Perbarui informasi mahasiswa yang tersimpan dalam database.</p>
+                    </div>
+                </div>
+
+                <form id="formEditMahasiswa">
+                    <input type="hidden" id="editMahasiswaId">
+
+                    <div class="form-grid">
+                        <div>
+                            <label for="editNamaMahasiswa">Nama Lengkap</label>
+                            <input
+                                type="text"
+                                id="editNamaMahasiswa"
+                                minlength="3"
+                                maxlength="100"
+                                placeholder="Masukkan nama lengkap"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="editNimMahasiswa">Nomor Induk Mahasiswa</label>
+                            <input
+                                type="text"
+                                id="editNimMahasiswa"
+                                placeholder="Masukkan NIM"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="editKelasMahasiswa">Kelas</label>
+                            <select id="editKelasMahasiswa" required>
+                                <option value="A4">PAI A4</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="editStatusMahasiswa">Status Mahasiswa</label>
+                            <select id="editStatusMahasiswa" required>
+                                <option value="Aktif">Aktif</option>
+                                <option value="Tidak Aktif">Tidak Aktif</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="edit-profil-buttons">
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="tombolSimpanEditMahasiswa"
+                        >
+                            Simpan Perubahan
+                        </button>
+
+                        <button
+                            type="button"
+                            class="refresh-button"
+                            id="tombolBatalEditMahasiswa"
+                        >
+                            Batal
+                        </button>
+                    </div>
+
+                    <p id="pesanEditMahasiswa"></p>
+                </form>
+            </section>
+
+
+            <!-- LOGIN ADMIN DAN MAHASISWA -->
+            <section class="content-panel login-panel" id="loginPanel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">ACCOUNT ACCESS</span>
+                        <h2>Login Sistem</h2>
+                        <p>Masuk menggunakan akun administrator atau mahasiswa.</p>
+                    </div>
+                </div>
+
+                <div id="loginArea">
+                    <form id="formLogin">
+
+                        <label for="adminEmail">Email atau Username</label>
+
+                        <input
+                            type="text"
+                            id="adminEmail"
+                            name="identitas"
+                            placeholder="Masukkan email atau username"
+                            autocomplete="username"
+                            required
+                        >
+
+                        <label for="adminPassword">Password</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="adminPassword"
+                                name="password"
+                                placeholder="Masukkan password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Lihat password"
+                            >👁</button>
+                        </div>
+
+                        <label class="remember-label">
+                            <input type="checkbox" id="ingatEmail">
+                            Ingat email administrator
+                        </label>
+
+                        <button type="submit" class="login-button">
+                            Masuk ke Sistem
+                        </button>
+                    </form>
+
+                    <p id="pesanLogin"></p>
+
+                    <p class="login-information">
+                        Mahasiswa masuk menggunakan username dan password
+                        yang diberikan oleh administrator.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- PANEL PEMBUATAN AKUN MAHASISWA -->
+            <section class="content-panel admin-panel" id="panelAkunMahasiswa">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">ACCOUNT MANAGEMENT</span>
+                        <h2>Buat Akun Mahasiswa</h2>
+                        <p>Buat username dan password untuk mahasiswa yang terdaftar.</p>
+                    </div>
+                </div>
+
+                <form id="formBuatAkun">
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="pilihMahasiswa">Pilih Mahasiswa</label>
+                            <select id="pilihMahasiswa" required>
+                                <option value="">Pilih mahasiswa</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="usernameAkun">Username</label>
+                            <input
+                                type="text"
+                                id="usernameAkun"
+                                placeholder="Contoh: valentino"
+                                minlength="3"
+                                maxlength="30"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="passwordAkun">Password Akun</label>
+                            <input
+                                type="password"
+                                id="passwordAkun"
+                                placeholder="Minimal 8 karakter"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        + Buat Akun Mahasiswa
+                    </button>
+
+                    <p id="pesanAkun"></p>
+                </form>
+            </section>
+
+
+            <!-- FORM TAMBAH MAHASISWA -->
+            <section class="content-panel admin-panel" id="panelTambahMahasiswa">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">DATA MANAGEMENT</span>
+                        <h2>Tambah Mahasiswa</h2>
+                        <p>Masukkan informasi mahasiswa baru ke database.</p>
+                    </div>
+                </div>
+
+                <form id="formMahasiswa">
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="nama">Nama Lengkap</label>
+                            <input
+                                type="text"
+                                id="nama"
+                                placeholder="Masukkan nama lengkap"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="nim">Nomor Induk Mahasiswa</label>
+                            <input
+                                type="text"
+                                id="nim"
+                                placeholder="Masukkan NIM"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="kelas">Kelas</label>
+                            <select id="kelas">
+                                <option value="A4">PAI A4</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="status">Status Mahasiswa</label>
+                            <select id="status">
+                                <option value="Aktif">Aktif</option>
+                                <option value="Tidak Aktif">Tidak Aktif</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        + Simpan Data Mahasiswa
+                    </button>
+                </form>
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>PAI A4 Student Information System</p>
+                <span>UIN KHAS Jember · 2026</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- LIBRARY EXCEL: SHEETJS -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- JAVASCRIPT WEBSITE -->
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1531 @@
+
+/* =====================================
+   1. GLOBAL STYLE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #102747;
+    --navy-light: #193b65;
+    --gold: #c9a45c;
+    --background: #f3f6fa;
+    --white: #ffffff;
+    --text: #25364b;
+    --muted: #7b8798;
+    --border: #e5eaf1;
+    --green: #16865d;
+    --red: #dc4545;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+
+/* =====================================
+   2. MAIN LAYOUT
+===================================== */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   3. SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 255px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px 20px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 10px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #e4c47c, #b58a3c);
+    color: var(--navy);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: -1px;
+}
+
+.brand h2 {
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    font-size: 10px;
+    color: #b9c7d8;
+    margin-top: 3px;
+    letter-spacing: 1px;
+}
+
+.menu-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #879ab3;
+    letter-spacing: 1.5px;
+    margin: 35px 12px 15px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    color: #c4d0df;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: 0.25s;
+}
+
+.menu-item span {
+    font-size: 19px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: var(--navy-light);
+    color: white;
+}
+
+.menu-item.active {
+    border-left: 3px solid var(--gold);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 10px 0;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    color: #aab9ca;
+    font-size: 11px;
+}
+
+.sidebar-bottom p {
+    margin-top: 12px;
+    color: #71869f;
+}
+
+.sidebar-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =====================================
+   4. MAIN CONTENT
+===================================== */
+
+.main-content {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    min-height: 100vh;
+}
+
+.topbar {
+    min-height: 82px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 38px;
+    gap: 15px;
+}
+
+.topbar h2 {
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: #27b77a;
+    display: inline-block;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(39,183,122,0.12);
+}
+
+.account-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #eef3f8;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #e1e8f0;
+}
+
+.logout-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f0d2d2;
+    background: #fff5f5;
+    color: var(--red);
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.logout-button:hover {
+    background: var(--red);
+    color: white;
+}
+
+
+/* =====================================
+   5. PAGE CONTENT
+===================================== */
+
+.page-content {
+    padding: 35px 38px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.welcome-section {
+    background: linear-gradient(115deg, #102747, #214b78);
+    border-radius: 14px;
+    color: white;
+    padding: 35px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(16,39,71,0.12);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.welcome-section h1 {
+    font-size: 29px;
+    margin: 13px 0 9px;
+    font-weight: 700;
+}
+
+.welcome-section p {
+    font-size: 12px;
+    color: #d2dceb;
+    line-height: 1.7;
+}
+
+.welcome-icon {
+    width: 110px;
+    height: 110px;
+    border: 2px solid rgba(224,194,132,0.5);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: rgba(255,255,255,0.04);
+}
+
+
+/* =====================================
+   6. STATISTICS UTAMA
+===================================== */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(16,39,71,0.025);
+    transition: 0.25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(16,39,71,0.07);
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 23px;
+}
+
+.stat-icon.blue {
+    background: #eaf1ff;
+    color: #3569bd;
+}
+
+.stat-icon.green {
+    background: #e7f7ef;
+    color: #16865d;
+}
+
+.stat-icon.gold {
+    background: #fbf3e4;
+    color: #b58a3c;
+}
+
+.stat-icon.purple {
+    background: #f0ebff;
+    color: #7654ba;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-card h2 {
+    color: var(--navy);
+    font-size: 23px;
+    margin: 4px 0;
+}
+
+.stat-card span {
+    color: #9ba6b5;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   7. CONTENT PANELS
+===================================== */
+
+.content-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 26px;
+    margin-bottom: 23px;
+    box-shadow: 0 3px 15px rgba(16,39,71,0.025);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.panel-header h2 {
+    font-size: 19px;
+    color: var(--navy);
+    margin: 7px 0;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.database-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #eaf8f1;
+    color: var(--green);
+    border-radius: 20px;
+    padding: 9px 13px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.admin-panel {
+    display: none;
+}
+
+.admin-menu {
+    display: none;
+}
+
+
+/* =====================================
+   8. SEARCH TOOLBAR
+===================================== */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 13px;
+}
+
+.search-box span {
+    font-size: 21px;
+    color: #8493a5;
+}
+
+.search-box input {
+    width: 100%;
+    height: 42px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.refresh-button {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--navy);
+    padding: 0 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.refresh-button:hover {
+    background: #f1f5f9;
+}
+
+
+/* =====================================
+   9. STUDENT CARDS
+===================================== */
+
+.daftar-mahasiswa {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.kartu {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 19px;
+    background: white;
+    transition: 0.25s;
+    min-width: 0;
+}
+
+.kartu:hover {
+    border-color: #c9a45c;
+    box-shadow: 0 7px 20px rgba(16,39,71,0.07);
+    transform: translateY(-3px);
+}
+
+.kartu img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #edf1f6;
+    margin-bottom: 13px;
+}
+
+.kartu h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.kartu p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    background: #eaf8f1;
+    color: var(--green);
+    border-radius: 20px;
+    padding: 6px 12px;
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.aksi-kartu-mahasiswa {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.tombol-edit {
+    background: #edf4ff;
+    color: #285c9a;
+    border: 1px solid #d4e4fa;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tombol-edit:hover {
+    background: #285c9a;
+    color: white;
+}
+
+.tombol-hapus {
+    background: #fff0f0;
+    color: var(--red);
+    border: 1px solid #ffd6d6;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tombol-hapus:hover {
+    background: var(--red);
+    color: white;
+}
+
+
+/* =====================================
+   10. LOGIN FORM
+===================================== */
+
+#loginArea {
+    max-width: 520px;
+}
+
+#formLogin {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formLogin label,
+#formMahasiswa label,
+#formBuatAkun label {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#formLogin input:not([type="checkbox"]),
+#formMahasiswa input,
+#formMahasiswa select,
+#formBuatAkun input,
+#formBuatAkun select {
+    width: 100%;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 13px;
+    background: #fbfcfe;
+    outline: none;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+#formLogin input:focus,
+#formMahasiswa input:focus,
+#formMahasiswa select:focus,
+#formBuatAkun input:focus,
+#formBuatAkun select:focus {
+    border-color: #527ca9;
+    box-shadow: 0 0 0 3px rgba(82,124,169,0.1);
+}
+
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 48px !important;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted) !important;
+    font-weight: 400 !important;
+}
+
+.login-button,
+.primary-button {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 12px 19px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.login-button:hover,
+.primary-button:hover {
+    background: var(--navy-light);
+    transform: translateY(-2px);
+}
+
+.login-button:disabled,
+.primary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#pesanLogin,
+#pesanAkun {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.login-information {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   11. ADD STUDENT FORM
+===================================== */
+
+#formMahasiswa {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#formBuatAkun {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.form-grid > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.primary-button {
+    align-self: flex-start;
+}
+
+
+/* =====================================
+   12. ADMIN EDIT STUDENT FORM
+===================================== */
+
+.panel-edit-mahasiswa {
+    margin-top: 24px;
+    border-top: 3px solid var(--gold);
+}
+
+#formEditMahasiswa {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#formEditMahasiswa label {
+    display: block;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+#formEditMahasiswa input,
+#formEditMahasiswa select {
+    width: 100%;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 13px;
+    background: #fbfcfe;
+    outline: none;
+    font-size: 12px;
+    color: var(--text);
+}
+
+#formEditMahasiswa input:focus,
+#formEditMahasiswa select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,164,92,0.13);
+}
+
+#pesanEditMahasiswa {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+#formEditMahasiswa .edit-profil-buttons {
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   13. IMPORT EXCEL
+===================================== */
+
+#panelImportExcel {
+    border-top: 3px solid var(--gold);
+}
+
+.import-excel-information {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.import-excel-information h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.import-excel-information p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.import-excel-information ul {
+    padding-left: 22px;
+    margin: 12px 0;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.import-file-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.import-file-group label {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.import-file-group input[type="file"] {
+    width: 100%;
+    max-width: 550px;
+    padding: 13px;
+    border: 1px dashed #b9c8d9;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.import-file-group input[type="file"]:hover {
+    border-color: var(--gold);
+    background: #fffdf8;
+}
+
+.import-file-group small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.preview-excel-panel {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 20px;
+    margin-top: 22px;
+    background: #fcfdff;
+}
+
+.preview-excel-panel .panel-header {
+    margin-bottom: 15px;
+}
+
+.preview-excel-panel .panel-header h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.preview-excel-panel .panel-header p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.preview-excel-table {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+#tabelPreviewExcel {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    background: white;
+}
+
+#tabelPreviewExcel th {
+    background: var(--navy);
+    color: white;
+    padding: 13px 15px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#tabelPreviewExcel td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 11px;
+}
+
+#tabelPreviewExcel tbody tr:hover {
+    background: #f8fafc;
+}
+
+#tabelPreviewExcel tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#pesanImportExcel {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   14. FOOTER
+===================================== */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* =====================================
+   15. POP-UP NOTIFICATION
+===================================== */
+
+.toast-notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    animation: toastMasuk 0.3s ease;
+}
+
+.toast-notification.success {
+    background: #16865d;
+}
+
+.toast-notification.error {
+    background: #dc4545;
+}
+
+.toast-notification.hide {
+    animation: toastKeluar 0.4s forwards;
+}
+
+@keyframes toastMasuk {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastKeluar {
+    to {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+}
+
+
+/* =====================================
+   16. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .daftar-mahasiswa {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 10px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0 0 25px;
+    }
+
+    .brand > div:last-child,
+    .menu-label,
+    .menu-item:not(.active) {
+        display: none;
+    }
+
+    .brand-logo {
+        width: 45px;
+        height: 45px;
+        font-size: 13px;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 14px 8px;
+        font-size: 0;
+    }
+
+    .menu-item span {
+        font-size: 20px;
+    }
+
+    .sidebar-bottom {
+        font-size: 0;
+        padding: 12px 0;
+    }
+
+    .sidebar-bottom p {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+    }
+
+    .topbar {
+        padding: 12px 17px;
+        flex-wrap: wrap;
+    }
+
+    .topbar-right {
+        gap: 7px;
+    }
+
+    .account-status,
+    .logout-button,
+    .system-status {
+        font-size: 10px;
+    }
+
+    .page-content {
+        padding: 20px 15px;
+    }
+
+    .welcome-section {
+        padding: 25px 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .welcome-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 17px;
+    }
+
+    .statistics-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 13px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 17px;
+    }
+
+    .stat-card h2 {
+        font-size: 19px;
+    }
+
+    .content-panel {
+        padding: 17px;
+    }
+
+    .daftar-mahasiswa {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .search-box {
+        max-width: none;
+    }
+
+    .refresh-button {
+        height: 40px;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+
+    .aksi-kartu-mahasiswa {
+        gap: 7px;
+    }
+
+    .aksi-kartu-mahasiswa button {
+        flex: 1;
+    }
+
+    .preview-excel-panel {
+        padding: 13px;
+    }
+
+    .preview-excel-table {
+        margin-left: 0;
+    }
+}
+
+
+/* =====================================
+   17. PROFIL MAHASISWA
+===================================== */
+
+.profil-mahasiswa-layout {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 25px 10px;
+}
+
+.profil-foto-container {
+    width: 180px;
+    height: 180px;
+    min-width: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--gold);
+    box-shadow: 0 8px 25px rgba(16, 39, 71, 0.15);
+    background: var(--background);
+}
+
+.profil-foto-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profil-mahasiswa-info {
+    flex: 1;
+}
+
+.profil-mahasiswa-info h2 {
+    color: var(--navy);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.profil-mahasiswa-info p {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.profil-mahasiswa-info .form-group {
+    margin-top: 22px;
+    margin-bottom: 15px;
+}
+
+.profil-mahasiswa-info input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+}
+
+.profil-mahasiswa-info small {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+#pesanFotoProfil {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .profil-mahasiswa-layout {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .profil-foto-container {
+        width: 145px;
+        height: 145px;
+        min-width: 145px;
+    }
+
+    .profil-mahasiswa-info {
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   18. EDIT PROFIL MAHASISWA
+===================================== */
+
+.edit-profil-actions {
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.form-edit-profil {
+    margin-top: 20px;
+    padding: 22px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.form-edit-profil .form-group {
+    margin-bottom: 18px;
+}
+
+.form-edit-profil label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.form-edit-profil input {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: var(--text);
+}
+
+.form-edit-profil input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.15);
+}
+
+.form-edit-profil input:disabled {
+    background: #e9edf2;
+    cursor: not-allowed;
+}
+
+.form-edit-profil small {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+}
+
+.edit-profil-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.profil-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
+}
+
+#pesanEditProfil {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .form-edit-profil {
+        padding: 16px;
+    }
+
+    .edit-profil-buttons {
+        flex-direction: column;
+    }
+
+    .edit-profil-buttons button {
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   19. DASHBOARD STATISTICS LANJUTAN
+===================================== */
+
+.panel-statistik-lanjutan {
+    border-top: 3px solid var(--gold);
+    overflow: hidden;
+}
+
+.panel-statistik-lanjutan .panel-header {
+    margin-bottom: 25px;
+}
+
+.statistik-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.statistik-detail-card {
+    position: relative;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 18px;
+    transition: 0.25s;
+}
+
+.statistik-detail-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gold);
+}
+
+.statistik-detail-card:hover {
+    transform: translateY(-4px);
+    background: white;
+    box-shadow: 0 8px 22px rgba(16,39,71,0.07);
+}
+
+.statistik-detail-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.statistik-detail-card h2 {
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 800;
+    margin: 12px 0 7px;
+}
+
+.statistik-detail-card p {
+    color: #9ba6b5;
+    font-size: 10px;
+}
+
+.statistik-detail-card:nth-child(2)::before {
+    background: var(--green);
+}
+
+.statistik-detail-card:nth-child(3)::before {
+    background: var(--red);
+}
+
+.statistik-detail-card:nth-child(4)::before {
+    background: #7654ba;
+}
+
+
+/* GRAFIK STATUS MAHASISWA */
+
+.grafik-statistik {
+    margin-top: 28px;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fcfdff;
+}
+
+.grafik-statistik h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.grafik-item {
+    margin-bottom: 22px;
+}
+
+.grafik-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.grafik-label span {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.grafik-label strong {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.grafik-track {
+    width: 100%;
+    height: 13px;
+    overflow: hidden;
+    background: #e9edf3;
+    border-radius: 20px;
+}
+
+.grafik-bar {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.8s ease;
+}
+
+.grafik-bar.aktif {
+    background: linear-gradient(90deg, #16865d, #42bd8a);
+}
+
+.grafik-bar.tidak-aktif {
+    background: linear-gradient(90deg, #dc4545, #f18a8a);
+}
+
+.statistik-waktu {
+    color: #9ba6b5;
+    font-size: 10px;
+    text-align: right;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* =====================================
+   20. RESPONSIVE DASHBOARD STATISTICS
+===================================== */
+
+@media (max-width: 1100px) {
+    .statistik-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .statistik-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .statistik-detail-card {
+        padding: 17px 13px;
+    }
+
+    .statistik-detail-card h2 {
+        font-size: 24px;
+    }
+
+    .grafik-statistik {
+        padding: 17px 13px;
+    }
+
+    .grafik-label {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 420px) {
+    .statistik-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
