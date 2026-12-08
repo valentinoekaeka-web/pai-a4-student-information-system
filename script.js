@@ -3177,6 +3177,7 @@ if (menuDashboard) {
     document.getElementById("chatBatalReply")
         .addEventListener("click", batalReply);
 
+
 // ======================================
 // FITUR HAPUS PESAN
 // ======================================
@@ -3216,12 +3217,11 @@ async function hapusPesanChat(pesan) {
 
     daftarIdPesan.delete(pesan.id);
 
-    await muatPesanSematan();
-
     if (typeof tampilkanPopup === "function") {
         tampilkanPopup("Pesan berhasil dihapus.", "success");
     }
 }
+
     // ======================================
     // F. MENAMPILKAN PESAN
     // ======================================
