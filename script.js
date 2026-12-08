@@ -3610,10 +3610,7 @@ if (
     // ======================================
 
     function hubungkanRealtimeChat() {
-        if (channelChat) {
-            supabaseClient.removeChannel(channelChat);
-        }
-
+    if (channelChat) return;
         channelChat = supabaseClient
             .channel("chat-pai-a4-realtime-v2")
 
