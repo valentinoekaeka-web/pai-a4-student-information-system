@@ -3177,13 +3177,60 @@ if (menuDashboard) {
     document.getElementById("chatBatalReply")
         .addEventListener("click", batalReply);
 
+// ======================================
+// FITUR HAPUS PESAN
+// ======================================
 
+async function hapusPesanChat(pesan) {
+
+    if (
+        pesan.pengirim_id !== penggunaChatId &&
+        !penggunaAdmin()
+    ) {
+        alert("Kamu hanya bisa menghapus pesan sendiri.");
+        return;
+    }
+
+    const konfirmasi = confirm(
+        "Yakin ingin menghapus pesan ini?"
+    );
+
+    if (!konfirmasi) return;
+
+    const { error } = await supabaseClient
+        .from("chat_pai_a4")
+        .delete()
+        .eq("id", pesan.id);
+
+    if (error) {
+        console.error("Gagal menghapus pesan:", error);
+        alert("Pesan gagal dihapus: " + error.message);
+        return;
+    }
+
+    const elemen = areaPesan.querySelector(
+        '[data-id="' + pesan.id + '"]'
+    );
+
+    if (elemen) elemen.remove();
+
+    daftarIdPesan.delete(pesan.id);
+
+    await muatPesanSematan();
+
+    if (typeof tampilkanPopup === "function") {
+        tampilkanPopup("Pesan berhasil dihapus.", "success");
+    }
+}
     // ======================================
     // F. MENAMPILKAN PESAN
     // ======================================
 
     function tampilkanPesanChat(pesan) {
         if (!pesan || !pesan.id) return;
+        console.log("ID Pengirim:", pesan.pengirim_id);
+console.log("ID Login:", penggunaChatId);
+console.log("Status Admin:", penggunaAdmin());
 
         if (daftarIdPesan.has(pesan.id)) return;
 
@@ -3258,7 +3305,22 @@ if (menuDashboard) {
         });
 
         aksi.appendChild(tombolReply);
+// Tombol hapus untuk pemilik pesan dan admin
+if (
+    pesan.pengirim_id === penggunaChatId ||
+    penggunaAdmin()
+) {
+    const tombolHapus = document.createElement("button");
 
+    tombolHapus.type = "button";
+    tombolHapus.textContent = "🗑 Hapus";
+
+    tombolHapus.addEventListener("click", function() {
+        hapusPesanChat(pesan);
+    });
+
+    aksi.appendChild(tombolHapus);
+}
         if (penggunaAdmin()) {
             const tombolPin = document.createElement("button");
             tombolPin.type = "button";
@@ -3542,6 +3604,7 @@ if (menuDashboard) {
     }
 
 
+    
     // ======================================
     // J. REALTIME PESAN DAN PIN
     // ======================================
@@ -3553,6 +3616,8 @@ if (menuDashboard) {
 
         channelChat = supabaseClient
             .channel("chat-pai-a4-realtime-v2")
+
+            // PESAN BARU
             .on(
                 "postgres_changes",
                 {
@@ -3565,6 +3630,8 @@ if (menuDashboard) {
                     beriNotifikasi(payload.new);
                 }
             )
+
+            // PERUBAHAN PESAN DAN PIN
             .on(
                 "postgres_changes",
                 {
@@ -3573,10 +3640,39 @@ if (menuDashboard) {
                     table: "chat_pai_a4"
                 },
                 async function() {
-    await muatPesanSematan();
-    await muatPesanChat(true);
-}
+                    await muatPesanSematan();
+                    await muatPesanChat(true);
+                }
             )
+
+            // HAPUS PESAN REALTIME
+            .on(
+                "postgres_changes",
+                {
+                    event: "DELETE",
+                    schema: "public",
+                    table: "chat_pai_a4"
+                },
+                async function(payload) {
+                    const idPesan = payload.old.id;
+
+                    if (!idPesan) return;
+
+                    const elemen = areaPesan.querySelector(
+                        '[data-id="' + idPesan + '"]'
+                    );
+
+                    if (elemen) {
+                        elemen.remove();
+                    }
+
+                    daftarIdPesan.delete(idPesan);
+
+                    await muatPesanSematan();
+                }
+            )
+
+            // STATUS KONEKSI
             .subscribe(function(status) {
                 if (status === "SUBSCRIBED") {
                     statusChat.textContent =
