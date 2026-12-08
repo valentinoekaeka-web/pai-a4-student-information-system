@@ -3605,83 +3605,82 @@ if (
 
 
     
-    // ======================================
-    // J. REALTIME PESAN DAN PIN
-    // ======================================
+    
+// ======================================
+// J. REALTIME PESAN DAN PIN
+// ======================================
 
-    function hubungkanRealtimeChat() {
+function hubungkanRealtimeChat() {
     if (channelChat) return;
-        channelChat = supabaseClient
-            .channel("chat-pai-a4-realtime-v2")
 
-            // PESAN BARU
-            .on(
-                "postgres_changes",
-                {
-                    event: "INSERT",
-                    schema: "public",
-                    table: "chat_pai_a4"
-                },
-                function(payload) {
-                    tampilkanPesanChat(payload.new);
-                    beriNotifikasi(payload.new);
-                }
-            )
+    channelChat = supabaseClient
+        .channel("chat-pai-a4-realtime-v2")
 
-            // PERUBAHAN PESAN DAN PIN
-            .on(
-                "postgres_changes",
-                {
-                    event: "UPDATE",
-                    schema: "public",
-                    table: "chat_pai_a4"
-                },
-                async function() {
-                    await muatPesanSematan();
-                    await muatPesanChat(true);
-                }
-            )
+        // PESAN BARU
+        .on(
+            "postgres_changes",
+            {
+                event: "INSERT",
+                schema: "public",
+                table: "chat_pai_a4"
+            },
+            function(payload) {
+                tampilkanPesanChat(payload.new);
+                beriNotifikasi(payload.new);
+            }
+        )
 
-            // HAPUS PESAN REALTIME
-            .on(
-                "postgres_changes",
-                {
-                    event: "DELETE",
-                    schema: "public",
-                    table: "chat_pai_a4"
-                },
-                async function(payload) {
-                    const idPesan = payload.old.id;
+        // PERUBAHAN PESAN DAN PIN
+        .on(
+            "postgres_changes",
+            {
+                event: "UPDATE",
+                schema: "public",
+                table: "chat_pai_a4"
+            },
+            async function() {
+                await muatPesanSematan();
+                await muatPesanChat(true);
+            }
+        )
 
-                    if (!idPesan) return;
+        // HAPUS PESAN REALTIME
+        .on(
+            "postgres_changes",
+            {
+                event: "DELETE",
+                schema: "public",
+                table: "chat_pai_a4"
+            },
+            function(payload) {
+                const idPesan = payload.old.id;
+                if (!idPesan) return;
 
-                    const elemen = areaPesan.querySelector(
-                        '[data-id="' + idPesan + '"]'
-                    );
+                const elemen = areaPesan.querySelector(
+                    '[data-id="' + idPesan + '"]'
+                );
 
-                    if (elemen) {
-                        elemen.remove();
-                    }
+                if (elemen) elemen.remove();
 
-                    daftarIdPesan.delete(idPesan);
+                daftarIdPesan.delete(idPesan);
 
-                    await muatPesanSematan();
-                }
-            )
+                // Tidak memuat ulang daftar sematan setiap penghapusan.
+            }
+        )
 
-            // STATUS KONEKSI
-            .subscribe(function(status) {
-                if (status === "SUBSCRIBED") {
-                    statusChat.textContent =
-                        "Terhubung. Pesan baru akan muncul otomatis.";
-                }
+        // STATUS KONEKSI
+        .subscribe(function(status) {
+            if (status === "SUBSCRIBED") {
+                statusChat.textContent =
+                    "Terhubung. Pesan baru akan muncul otomatis.";
+            }
 
-                if (status === "CHANNEL_ERROR") {
-                    statusChat.textContent =
-                        "Koneksi realtime bermasalah.";
-                }
-            });
-    }
+            if (status === "CHANNEL_ERROR") {
+                statusChat.textContent =
+                    "Koneksi realtime bermasalah.";
+            }
+        });
+}
 
 
     // ======================================
