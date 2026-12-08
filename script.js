@@ -3589,7 +3589,7 @@ if (
                 data.forEach(tampilkanPesanChat);
             }
 
-            await muatPesanSematan();
+        
 
             statusChat.textContent =
                 "Terhubung ke Chat Grup PAI A4.";
