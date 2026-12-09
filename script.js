@@ -289,7 +289,7 @@ async function ambilMahasiswa() {
 
     tempatMahasiswa.textContent = "Sedang memuat data mahasiswa...";
 
-    const { data, error } = await publicClient
+    const { data, error } = await supabaseClient
         .from("mahasiswa")
         .select("id, nama, nim, kelas, status, foto_profil, created_at")
         .order("created_at", { ascending: true });
